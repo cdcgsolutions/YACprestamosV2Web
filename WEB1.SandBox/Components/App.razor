@@ -56,6 +56,15 @@
     <meta name="twitter:image" content="https://yacprestamos.runasp.net/brand/logoyac.png" />
 
     <HeadOutlet @rendermode="new InteractiveServerRenderMode(prerender: false)" />
+    <script>
+        (function () {
+            try {
+                var d = new Date();
+                var m = d.getMonth() === 11 && localStorage.getItem('xmas-mode-' + d.getFullYear()) !== 'off' ? 'on' : 'off';
+                document.documentElement.setAttribute('data-xmas-mode', m);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
     <Routes @rendermode="new InteractiveServerRenderMode(prerender: false)" />

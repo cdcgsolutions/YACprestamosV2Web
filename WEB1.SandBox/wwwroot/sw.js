@@ -1,4 +1,4 @@
-const NombreCache = "yac-prestamos-blazor-v11";
+const NombreCache = "yac-prestamos-blazor-v14";
 
 // Recursos estáticos prioritarios para el cascarón (App Shell)
 const RecursosCache = [
