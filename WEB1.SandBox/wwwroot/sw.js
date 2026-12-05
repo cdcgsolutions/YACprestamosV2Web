@@ -1,17 +1,21 @@
-const NombreCache = "yac-prestamos-blazor-v10";
+const NombreCache = "yac-prestamos-blazor-v11";
 
 // Recursos estáticos prioritarios para el cascarón (App Shell)
 const RecursosCache = [
   "/",
-  "/manifest.json",
   "/iconos/icon.svg",
   "/iconos/icon.png",
+  "/iconos/icon-navidad.png",
+  "/iconos/icon-navidad-192.png",
+  "/iconos/icon-navidad-maskable.png",
   "/brand/logoyac.png",
   "/css/app.css",
   "/css/variables.css",
   "/css/skeleton.css",
   "/css/christmas.css",
-  "/favicon.ico"
+  "/favicon.ico",
+  "/favicon-navidad.ico",
+  "/favicon-navidad.png"
 ];
 
 // Instalación: Pre-cachear recursos críticos y activar inmediatamente
@@ -56,6 +60,22 @@ self.addEventListener("fetch", (evento) => {
 
   // 2. Nunca interceptar llamadas a APIs de datos dinámicos
   if (url.pathname.startsWith("/api/") || url.pathname.includes("/swagger") || url.hostname.includes("runasp.net") && url.pathname.startsWith("/api")) {
+    return;
+  }
+
+  // 2.5. Manifest PWA dinámico: siempre Network First para actualizar íconos de temporada
+  if (url.pathname === "/manifest.json") {
+    evento.respondWith(
+      fetch(evento.request, { cache: "no-store" })
+        .then((respuestaRed) => {
+          if (respuestaRed && respuestaRed.status === 200) {
+            const clon = respuestaRed.clone();
+            caches.open(NombreCache).then((c) => c.put(evento.request, clon));
+          }
+          return respuestaRed;
+        })
+        .catch(() => caches.match(evento.request))
+    );
     return;
   }
 
