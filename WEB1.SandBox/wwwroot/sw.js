@@ -1,4 +1,4 @@
-const NombreCache = "yac-prestamos-blazor-v2";
+const NombreCache = "yac-prestamos-blazor-v10";
 
 // Recursos estáticos prioritarios para el cascarón (App Shell)
 const RecursosCache = [
@@ -9,6 +9,8 @@ const RecursosCache = [
   "/brand/logoyac.png",
   "/css/app.css",
   "/css/variables.css",
+  "/css/skeleton.css",
+  "/css/christmas.css",
   "/favicon.ico"
 ];
 

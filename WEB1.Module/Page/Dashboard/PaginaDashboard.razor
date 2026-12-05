@@ -12,26 +12,20 @@
 
 @if (_cargandoInicial)
 {
-    <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
-        <div class="text-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="visually-hidden">Cargando métricas...</span>
-            </div>
-            <h6 class="mt-3 text-body fw-bold text-uppercase" style="letter-spacing: 1px;">Cargando Dashboard...</h6>
-        </div>
-    </div>
+    <SkeletonLoader Type="SkeletonPreset.Dashboard" AriaLabel="Cargando Dashboard..." />
 }
 else
 {
     <div class="container-fluid px-1 px-md-3 mt-1 mt-md-3">
         <!-- Cabecera con Botón de Retroceso y Barra de Filtros Integrada -->
-        <div class="card shadow-sm border-0 bg-body mb-3">
-            <div class="d-flex align-items-center justify-content-between pt-2 px-2 px-md-3">
+        <div class="card shadow-sm border-0 bg-body mb-3 xmas-page-header-card">
+            <div class="d-flex align-items-center justify-content-between pt-3 px-2 px-md-3">
                 <a href="/" class="btn btn-link text-body p-0 d-flex align-items-center text-decoration-none" title="Volver al Inicio" style="width: 28px;">
                     <i class="fa-solid fa-circle-arrow-left fs-5"></i>
                 </a>
-                <span class="text-uppercase fw-bold text-body text-center flex-grow-1 mx-1 text-truncate" style="letter-spacing: 0.5px; font-size: 0.92rem;">
-                    Dashboard Financiero
+                <span class="text-uppercase fw-bold text-body text-center flex-grow-1 mx-1 text-truncate d-inline-flex align-items-center justify-content-center gap-1" style="letter-spacing: 0.5px; font-size: 0.92rem;">
+                    <ChristmasOrnament Type="santa-face" Size="24" />
+                    <span>Dashboard Financiero</span>
                 </span>
                 <div style="width: 28px;"></div>
             </div>
@@ -161,7 +155,7 @@ else
                                 title="Descargar Reporte Ejecutivo en Excel con los filtros aplicados">
                             @if (_isExporting)
                             {
-                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                                <SkeletonLoader Type="SkeletonPreset.Inline" AriaLabel="Exportando..." />
                                 <span>Exportando...</span>
                             }
                             else
@@ -177,14 +171,7 @@ else
 
         @if (_cargandoFiltro)
         {
-            <div class="d-flex justify-content-center align-items-center my-5" style="min-height: 45vh;">
-                <div class="text-center">
-                    <div class="spinner-border text-primary" style="width: 3.5rem; height: 3.5rem;" role="status">
-                        <span class="visually-hidden">Cargando...</span>
-                    </div>
-                    <h6 class="mt-3 text-body-secondary fw-semibold text-uppercase" style="letter-spacing: 1px;">Cargando métricas...</h6>
-                </div>
-            </div>
+            <SkeletonLoader Type="SkeletonPreset.DashboardMetrics" AriaLabel="Cargando métricas..." />
         }
         else if (_resumen != null)
         {
@@ -192,7 +179,7 @@ else
             <div class="row g-3 mb-3">
                 <!-- KPI 1: Capital Prestado -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-primary">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-primary xmas-snowflake-card">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="text-body-secondary small fw-semibold text-uppercase">Capital Colocado</span>
                             <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
@@ -200,15 +187,16 @@ else
                             </div>
                         </div>
                         <div class="h4 fw-bold text-body mb-1">Bs. @_resumen.TotalCapitalPrestado.ToString("N2")</div>
-                        <div class="small text-body-secondary">
+                        <div class="small text-body-secondary pe-4">
                             <span class="text-primary fw-semibold">+Bs. @_resumen.TotalInteresGenerado.ToString("N2")</span> en intereses
                         </div>
+                        <span class="xmas-card-charm"><ChristmasOrnament Type="santa-face" Size="26" /></span>
                     </div>
                 </div>
 
                 <!-- KPI 2: Total Recaudado -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-success">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-success xmas-snowflake-card">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="text-body-secondary small fw-semibold text-uppercase">Total Recaudado</span>
                             <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
@@ -216,15 +204,16 @@ else
                             </div>
                         </div>
                         <div class="h4 fw-bold text-success mb-1">Bs. @_resumen.TotalRecaudado.ToString("N2")</div>
-                        <div class="small text-body-secondary">
+                        <div class="small text-body-secondary pe-4">
                             <span>@_resumen.PrestamosPagados préstamos liquidados</span>
                         </div>
+                        <span class="xmas-card-charm"><ChristmasOrnament Type="gift" Size="26" /></span>
                     </div>
                 </div>
 
                 <!-- KPI 3: Saldo por Cobrar -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-danger">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-danger xmas-snowflake-card">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="text-body-secondary small fw-semibold text-uppercase">Saldo por Cobrar</span>
                             <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
@@ -232,15 +221,16 @@ else
                             </div>
                         </div>
                         <div class="h4 fw-bold text-danger mb-1">Bs. @_resumen.SaldoPendienteTotal.ToString("N2")</div>
-                        <div class="small text-body-secondary">
+                        <div class="small text-body-secondary pe-4">
                             <span>@_resumen.PrestamosActivos préstamos pendientes</span>
                         </div>
+                        <span class="xmas-card-charm"><ChristmasOrnament Type="bell" Size="26" /></span>
                     </div>
                 </div>
 
                 <!-- KPI 4: Deuda Total en Cartera -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-info">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 border-start border-4 border-info xmas-snowflake-card">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="text-body-secondary small fw-semibold text-uppercase">Cartera Total</span>
                             <div class="bg-info bg-opacity-10 text-info rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
@@ -248,9 +238,10 @@ else
                             </div>
                         </div>
                         <div class="h4 fw-bold text-body mb-1">Bs. @_resumen.TotalMontoCartera.ToString("N2")</div>
-                        <div class="small text-body-secondary">
+                        <div class="small text-body-secondary pe-4">
                             <span>@_resumen.TotalPrestamos préstamos en total</span>
                         </div>
+                        <span class="xmas-card-charm"><ChristmasOrnament Type="tree" Size="26" /></span>
                     </div>
                 </div>
             </div>
@@ -259,11 +250,12 @@ else
             <div class="row g-3 mb-3">
                 <!-- Gráfico de Donut: Progreso de Recaudación (Limpio y sin texto SVG montado) -->
                 <div class="col-12 col-lg-5">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 xmas-snowflake-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2 pt-1">
                             <h6 class="fw-bold text-body mb-0 d-flex align-items-center gap-2">
                                 <i class="fa-solid fa-chart-pie text-primary"></i>
-                                Progreso de Recaudación
+                                <span>Progreso de Recaudación</span>
+                                <ChristmasOrnament Type="bauble" Size="22" />
                             </h6>
                             @if (_resumen.TotalMontoCartera > 0)
                             {
@@ -308,10 +300,11 @@ else
 
                 <!-- Gráfico de Barras: Distribución por Modalidad de Cobro -->
                 <div class="col-12 col-lg-7">
-                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100">
-                        <h6 class="fw-bold text-body mb-2 d-flex align-items-center gap-2">
+                    <div class="card border-0 shadow-sm rounded-4 bg-body p-3 h-100 xmas-snowflake-card">
+                        <h6 class="fw-bold text-body mb-2 pt-1 d-flex align-items-center gap-2">
                             <i class="fa-solid fa-chart-column text-primary"></i>
-                            Distribución por Modalidad de Cobro
+                            <span>Distribución por Modalidad de Cobro</span>
+                            <ChristmasOrnament Type="candycane" Size="22" />
                         </h6>
                         <div class="d-flex justify-content-center align-items-center py-2" style="min-height: 220px;">
                             @if (_resumen.DistribucionModalidades.Any())

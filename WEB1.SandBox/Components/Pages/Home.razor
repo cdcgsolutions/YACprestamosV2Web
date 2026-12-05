@@ -17,48 +17,79 @@
     <!-- Encabezado Minimalista y Ejecutivo -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 pb-3 border-bottom border-secondary-subtle gap-2">
         <div>
-            <div class="d-flex align-items-center gap-2 mb-1">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                 <span class="text-body-secondary small">
                     <i class="fa-regular fa-calendar me-1"></i> @FechaActualFormateada
                 </span>
+                <span class="xmas-season-pill">
+                    <ChristmasOrnament Type="tree" Size="16" />
+                    <span>¡Felices Fiestas!</span>
+                </span>
             </div>
-            <h2 class="fw-bold text-body mb-0">
-                Bienvenido/a <span>@(_userName ?? "Usuario")</span>
+            <h2 class="fw-bold text-body mb-0 d-flex align-items-center gap-2">
+                <span>Bienvenido/a <span>@(_userName ?? "Usuario")</span></span>
+                <ChristmasOrnament Type="holly" Size="30" CssClass="flex-shrink-0" />
             </h2>
+        </div>
+
+        <!-- Adornos chulitos de Santa y arbolito -->
+        <div class="d-none d-sm-flex align-items-center gap-2 xmas-only">
+            <span class="xmas-santa-peek">
+                <ChristmasOrnament Type="santa-peek" Size="56" />
+            </span>
+            <ChristmasOrnament Type="tree" Size="42" />
+            <span class="xmas-hanging-bauble">
+                <ChristmasOrnament Type="bauble" Size="30" />
+            </span>
         </div>
     </div>
 
     <!-- Cuadrícula de Interfaces del Sistema -->
-    <div class="row g-3 g-md-4">
-        @for (int i = 0; i < _interfaces.Count; i++)
-        {
-            var item = _interfaces[i];
-            var theme = BootstrapColorHelper.GetTheme(i, _currentPalette);
+    @if (_cargando)
+    {
+        <SkeletonLoader Type="SkeletonPreset.CardsGrid" Rows="6" AriaLabel="Cargando módulos..." />
+    }
+    else
+    {
+        <div class="row g-3 g-md-4">
+            @for (int i = 0; i < _interfaces.Count; i++)
+            {
+                var item = _interfaces[i];
+                var theme = BootstrapColorHelper.GetTheme(i, _currentPalette);
+                var ornamentType = _cardOrnaments[i % _cardOrnaments.Length];
 
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 bg-body hub-card @theme.CardThemeClass p-4 cursor-pointer"
-                     @onclick="() => NavegarA(item.path)">
-                    <div class="d-flex align-items-center justify-content-between mb-4">
-                        <div class="hub-icon-wrapper rounded-4 d-flex align-items-center justify-content-center @theme.BgSubtleClass @theme.TextClass">
-                            <i class="@item.icon fs-2"></i>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 bg-body hub-card xmas-snowflake-card @theme.CardThemeClass p-4 cursor-pointer"
+                         @onclick="() => NavegarA(item.path)">
+                        <div class="d-flex align-items-center justify-content-between mb-4 pt-1">
+                            <div class="hub-icon-wrapper rounded-4 d-flex align-items-center justify-content-center @theme.BgSubtleClass @theme.TextClass">
+                                <i class="@item.icon fs-2"></i>
+                            </div>
+                            <div class="hub-arrow rounded-circle d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
                         </div>
-                        <div class="hub-arrow rounded-circle d-flex align-items-center justify-content-center">
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </div>
+                        <h4 class="fw-bold text-body mb-1 pe-4">@item.name</h4>
+                        <p class="text-body-secondary small mb-0 pe-5">@item.description</p>
+
+                        <!-- Adorno navideño chulito por tarjeta -->
+                        <span class="xmas-card-charm">
+                            <ChristmasOrnament Type="@ornamentType" Size="32" />
+                        </span>
                     </div>
-                    <h4 class="fw-bold text-body mb-1">@item.name</h4>
-                    <p class="text-body-secondary small mb-0">@item.description</p>
                 </div>
-            </div>
-        }
-    </div>
+            }
+        </div>
+    }
 </div>
 
 @code {
     private string? _userName;
     private string? _userRole;
+    private bool _cargando = true;
     private List<InterfaceDTO> _interfaces = new();
     private string[] _currentPalette = BootstrapColorHelper.GetShuffledPalette();
+    private static readonly string[] _cardOrnaments = new[] { "santa-face", "tree", "bauble", "gift", "bell", "candycane" };
 
     private string FechaActualFormateada =>
         DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy", new CultureInfo("es-ES"));
@@ -88,6 +119,10 @@
             _interfaces = modules.FirstOrDefault()?.interfaceList?.Where(x => x.status).ToList() ?? new();
         }
         catch { }
+        finally
+        {
+            _cargando = false;
+        }
     }
 
     private void NavegarA(string ruta)

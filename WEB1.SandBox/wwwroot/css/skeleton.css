@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Skeleton Loader Global - YAC-Préstamos
+   Usa tokens nativos de Bootstrap para adaptarse a modo claro y oscuro
+   sin modificar la paleta de colores del proyecto.
+   ========================================================================== */
+
+.yac-sk {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    background-color: rgba(var(--bs-body-color-rgb), 0.09);
+    border-radius: 0.45rem;
+}
+
+[data-bs-theme="dark"] .yac-sk {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.yac-sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 100%
+    );
+    animation: yac-sk-shimmer 1.45s ease-in-out infinite;
+}
+
+[data-bs-theme="dark"] .yac-sk::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 100%
+    );
+}
+
+.yac-sk-circle {
+    border-radius: 50% !important;
+}
+
+.yac-sk-pill {
+    border-radius: 999px !important;
+}
+
+.yac-sk-line {
+    height: 12px;
+}
+
+.yac-sk-line-sm {
+    height: 9px;
+}
+
+.yac-sk-line-lg {
+    height: 18px;
+}
+
+.yac-sk-title {
+    height: 22px;
+}
+
+.yac-sk-input {
+    height: 38px;
+    border-radius: 0.5rem;
+}
+
+.yac-sk-btn {
+    height: 36px;
+    border-radius: 0.5rem;
+}
+
+/* Donut skeleton */
+.yac-sk-donut {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.yac-sk-donut-hole {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background-color: var(--bs-body-bg);
+    position: relative;
+    z-index: 2;
+}
+
+/* Barras skeleton para gráfico */
+.yac-sk-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 1rem;
+    height: 185px;
+    width: 100%;
+    padding: 0.5rem 1.25rem 0;
+}
+
+.yac-sk-bar {
+    flex: 1;
+    max-width: 54px;
+    border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+}
+
+/* Skeleton inline compacto para botones y estados pequeños */
+.yac-sk-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.yac-sk-inline-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.45;
+    animation: yac-sk-pulse 1.1s ease-in-out infinite;
+}
+
+.yac-sk-inline-dot:nth-child(2) {
+    animation-delay: 0.18s;
+}
+
+.yac-sk-inline-dot:nth-child(3) {
+    animation-delay: 0.36s;
+}
+
+@keyframes yac-sk-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes yac-sk-pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yac-sk::after,
+    .yac-sk-inline-dot {
+        animation: none !important;
+    }
+}

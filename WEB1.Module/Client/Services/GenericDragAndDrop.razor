@@ -71,10 +71,8 @@
                             @switch (item.task.status)
                             {
                                 case status.esperando:
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
+                                    <div class="text-center text-primary">
+                                        <SkeletonLoader Type="SkeletonPreset.Inline" AriaLabel="Procesando archivo..." />
                                     </div>
                                     break;
                                 case status.completada:
@@ -135,8 +133,9 @@
         </ListadoGenerico>
         @if (charging)
         {
-            <footer class="position-absolute top-0 start-0 charging m-0 d-flex justify-content-center align-items-center w-100 h-100 bg-body-secondary bg-opacity-75 rounded-4" style="z-index: 6;">
-                <div class="loader"></div>
+            <footer class="position-absolute top-0 start-0 charging m-0 d-flex flex-column justify-content-center align-items-center gap-2 w-100 h-100 bg-body-secondary bg-opacity-75 rounded-4 p-3" style="z-index: 6;">
+                <SkeletonLoader Type="SkeletonPreset.Custom" Width="56px" Height="56px" Circle="true" />
+                <SkeletonLoader Type="SkeletonPreset.Custom" Width="120px" Height="12px" />
             </footer>
         }
     }

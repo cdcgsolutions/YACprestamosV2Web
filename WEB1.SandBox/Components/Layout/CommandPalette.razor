@@ -13,6 +13,10 @@
                        @bind="SearchText" 
                        @bind:event="oninput" 
                        @onkeyup="HandleKeyUp" />
+                <span class="me-2 d-inline-flex align-items-center gap-1 xmas-only" aria-hidden="true">
+                    <ChristmasOrnament Type="santa-face" Size="24" />
+                    <ChristmasOrnament Type="holly" Size="22" />
+                </span>
                 <button class="btn-close" @onclick="Close"></button>
             </div>
             
@@ -60,6 +64,10 @@
                 <span class="badge bg-light text-dark border me-1">↑↓</span> para navegar
                 <span class="badge bg-light text-dark border mx-1">Enter</span> para seleccionar
                 <span class="badge bg-light text-dark border ms-1">Esc</span> para cerrar
+                <span class="ms-auto d-none d-sm-inline-flex align-items-center gap-1 opacity-75 xmas-only">
+                    <ChristmasOrnament Type="tree" Size="18" />
+                    <span>Felices Fiestas</span>
+                </span>
             </div>
         </div>
     </div>

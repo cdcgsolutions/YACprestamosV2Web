@@ -5,11 +5,7 @@
 {
     @if (Cargando == null)
     {
-        <div class="d-flex justify-content-center py-4">
-            <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Cargando...</span>
-            </div>
-        </div>
+        <SkeletonLoader Type="SkeletonPreset.List" Rows="4" AriaLabel="Cargando listado..." />
     }
     else
     {

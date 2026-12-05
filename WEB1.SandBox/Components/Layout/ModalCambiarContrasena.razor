@@ -23,10 +23,21 @@
                 {
                     <!-- Encabezado de Primer Inicio de Sesión -->
                     <div class="text-center pt-4 px-4 pb-2">
-                        <div class="rounded-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 64px; height: 64px;">
-                            <i class="fa-solid fa-shield-halved fs-2"></i>
+                        <div class="xmas-hat-anchor mx-auto mb-3">
+                            <svg class="xmas-santa-hat xmas-santa-hat-modal-icon" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+                                <path d="M12 36 C16 14 34 6 52 16 C42 22 40 30 42 36 Z" fill="#dc2626"/>
+                                <path d="M18 35 C22 18 35 12 49 16 C42 19 39 27 40 35 Z" fill="#ef4444" opacity="0.6"/>
+                                <rect x="8" y="33" width="38" height="10" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                                <circle cx="53" cy="18" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                            </svg>
+                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center shadow-sm" style="width: 64px; height: 64px;">
+                                <i class="fa-solid fa-shield-halved fs-2"></i>
+                            </div>
                         </div>
-                        <h4 class="fw-bold text-body mb-1">Primer Inicio de Sesión</h4>
+                        <h4 class="fw-bold text-body mb-1 d-inline-flex align-items-center justify-content-center gap-2">
+                            <ChristmasOrnament Type="santa-face" Size="26" />
+                            <span>Primer Inicio de Sesión</span>
+                        </h4>
                         <p class="text-body-secondary small mb-0">
                             Por motivos de seguridad, debes crear una nueva contraseña segura para reemplazar la provisional.
                         </p>
@@ -37,11 +48,23 @@
                     <!-- Encabezado de Cambio Voluntario -->
                     <div class="modal-header border-bottom border-secondary-subtle px-4 pt-4 pb-3">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="rounded-circle bg-primary bg-opacity-10 text-primary p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                <i class="fa-solid fa-key fs-5"></i>
+                            <div class="xmas-hat-anchor">
+                                <svg class="xmas-santa-hat xmas-santa-hat-avatar" viewBox="0 0 64 52" fill="none" aria-hidden="true">
+                                    <path d="M12 36 C16 14 34 6 52 16 C42 22 40 30 42 36 Z" fill="#dc2626"/>
+                                    <path d="M18 35 C22 18 35 12 49 16 C42 19 39 27 40 35 Z" fill="#ef4444" opacity="0.6"/>
+                                    <rect x="8" y="33" width="38" height="10" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                                    <circle cx="53" cy="18" r="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                                </svg>
+                                <div class="rounded-circle bg-primary bg-opacity-10 text-primary p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-key fs-5"></i>
+                                </div>
                             </div>
                             <div>
-                                <h5 class="modal-title fw-bold text-body mb-0">Cambiar Contraseña</h5>
+                                <h5 class="modal-title fw-bold text-body mb-0 d-flex align-items-center gap-2">
+                                    <span>Cambiar Contraseña</span>
+                                    <ChristmasOrnament Type="santa-face" Size="24" />
+                                    <ChristmasOrnament Type="holly" Size="22" />
+                                </h5>
                                 <small class="text-body-secondary">Actualiza tu clave de acceso personal</small>
                             </div>
                         </div>
@@ -184,7 +207,7 @@
                             disabled="@(_cargando || !FormularioValido)">
                         @if (_cargando)
                         {
-                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                            <SkeletonLoader Type="SkeletonPreset.Inline" Class="me-1" AriaLabel="Guardando..." />
                             <span>Guardando...</span>
                         }
                         else

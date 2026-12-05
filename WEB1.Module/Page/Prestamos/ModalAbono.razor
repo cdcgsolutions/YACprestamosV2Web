@@ -55,7 +55,7 @@
             <button type="button" class="btn btn-success text-white px-4 shadow-sm w-100 w-sm-auto" @onclick="HandleSubmit" disabled="@(Cargando || MontoAbonar <= 0 || MontoAbonar > Prestamo.SaldoPendiente)">
                 @if (Cargando)
                 {
-                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                    <SkeletonLoader Type="SkeletonPreset.Inline" Class="me-1" AriaLabel="Registrando..." />
                     <span>Registrando...</span>
                 }
                 else

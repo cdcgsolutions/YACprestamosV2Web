@@ -23,8 +23,15 @@
                             {
                                 <span>@Title</span>
                             }
+                            <span class="d-inline-flex align-items-center gap-1 ms-1 xmas-only" aria-hidden="true">
+                                <ChristmasOrnament Type="santa-face" Size="24" />
+                                <ChristmasOrnament Type="holly" Size="22" />
+                            </span>
                         </h5>
                     }
+                    <span class="xmas-hanging-bauble ms-auto me-2 d-none d-sm-inline-flex" aria-hidden="true">
+                        <ChristmasOrnament Type="bauble" Size="22" />
+                    </span>
                     <button type="button" class="btn-close" aria-label="Close" @onclick="CloseModal"></button>
                 </div>
             }

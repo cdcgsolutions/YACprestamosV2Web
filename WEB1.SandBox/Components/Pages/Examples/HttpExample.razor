@@ -56,7 +56,7 @@
                                OnClick="TestConnection">
                         @if (_isLoading)
                         {
-                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-2" />
+                            <SkeletonLoader Type="SkeletonPreset.Inline" Class="me-2" AriaLabel="Consultando..." />
                             <span>Consultando...</span>
                         }
                         else

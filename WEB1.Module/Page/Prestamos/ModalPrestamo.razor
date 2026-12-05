@@ -121,7 +121,7 @@
                     disabled="@(Cargando || Prestamo.Monto <= 0 || (EsEdicion ? MontoTotalCalculado < TotalAbonado : Prestamo.IdCliente <= 0))">
                 @if (Cargando)
                 {
-                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                    <SkeletonLoader Type="SkeletonPreset.Inline" Class="me-1" AriaLabel="Guardando..." />
                     <span>Guardando...</span>
                 }
                 else

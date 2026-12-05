@@ -29,6 +29,23 @@
 
     setTheme(getPreferredTheme())
 
+    // Inicializar Modo Navideño: activo por defecto al iniciar en diciembre (1 al 31 de diciembre)
+    // El usuario puede desactivarlo a gusto durante la sesión desde MainLayout
+    const isDecember = new Date().getMonth() === 11
+    let xmasMode = 'off'
+    if (isDecember) {
+        try {
+            // Limpiar claves antiguas persistentes para asegurar inicio activo por defecto
+            localStorage.removeItem('xmas-mode')
+            localStorage.removeItem(`xmas-mode-${new Date().getFullYear()}`)
+            const sessionChoice = sessionStorage.getItem('xmas-mode-session')
+            xmasMode = sessionChoice === 'off' ? 'off' : 'on'
+        } catch {
+            xmasMode = 'on'
+        }
+    }
+    document.documentElement.setAttribute('data-xmas-mode', xmasMode)
+
     const showActiveTheme = (theme, focus = false) => {
         const themeSwitcher = document.querySelector('#bd-theme')
 
@@ -98,5 +115,38 @@ function settheme(theme) {
     main.setAttribute('data-bs-theme', theme);
 
     return theme;
+}
+
+function isChristmasSeason() {
+    // Mes 11 en JavaScript corresponde a diciembre (del 1 al 31 de diciembre)
+    return new Date().getMonth() === 11;
+}
+
+function getXmasMode() {
+    if (!isChristmasSeason()) {
+        document.documentElement.setAttribute('data-xmas-mode', 'off');
+        return false;
+    }
+    try {
+        const enabled = sessionStorage.getItem('xmas-mode-session') !== 'off';
+        document.documentElement.setAttribute('data-xmas-mode', enabled ? 'on' : 'off');
+        return enabled;
+    } catch {
+        document.documentElement.setAttribute('data-xmas-mode', 'on');
+        return true;
+    }
+}
+
+function setXmasMode(enabled) {
+    if (!isChristmasSeason()) {
+        document.documentElement.setAttribute('data-xmas-mode', 'off');
+        return false;
+    }
+    const mode = enabled ? 'on' : 'off';
+    try {
+        sessionStorage.setItem('xmas-mode-session', mode);
+    } catch { }
+    document.documentElement.setAttribute('data-xmas-mode', mode);
+    return enabled;
 }
 
